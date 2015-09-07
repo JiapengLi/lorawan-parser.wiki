@@ -1,10 +1,10 @@
 NwkSKey and AppSKey are never sent through the air. 
 
-In ABP mode: 
+## ABP 
 DevAddr, NwkSKey and AppSKey  are predefined and stored in both node and server. 
 NwkSKey are used to encrypt port 0 FMPayload. AppSKey are used to encrypt none port 0 FMPayload.  
 
-In OTAA mode:
+## OTAA
 DevEUI, AppEUI and AppKey  are predefined and stored in both node and server. 
 
 JoinRequest message will carry “DEVEUI”, “APPEUI”, “DEVNONCE” in a non-encrypted message.
@@ -13,3 +13,9 @@ then server will send an encrypted JoinAccept message with predefined AppKey. Th
 After node receives DevAddr and derives NwkSKey and AppSKey, the node becomes almost the same as ABP mode, except it need monitor the connection between gateway/server and rejoin when connection is lost.
 
 Please check LoRaWAN specification to know the difference between AppSKey and APPKey.
+
+## AppNonce
+AppNonce are One-Time-Key(key seed) to enhance LoRaWAN security. Which means attackers can't record and resend JoinRequest to attack LoRaWAN network.
+
+
+ 
