@@ -1,0 +1,1 @@
+# Activate An LoRaWAN End Device 
